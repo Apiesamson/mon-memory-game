@@ -1,0 +1,102 @@
+/* On centre tout sur la page */
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f7fa;
+  font-family: sans-serif;
+}
+
+.title {
+  font-size: 3rem;
+  color: #2d3436;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #636e72;
+  margin-bottom: 30px;
+}
+
+/* La grille de 4x4 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 100px);
+  gap: 15px;
+}
+
+/* Style de la carte fermée */
+.card {
+  width: 100px;
+  height: 100px;
+  background-color: #0984e3;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.5rem; /* Taille de l'emoji */
+  transition: transform 0.2s, background-color 0.2s;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Effet au survol */
+.card:hover {
+  transform: scale(1.05);
+}
+
+/* Style de la carte quand elle est retournée */
+.card.flipped {
+  background-color: #55efc4; /* Devient vert clair */
+  transform: rotateY(180deg);
+}
+
+.controls {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.timer {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2d3436;
+  background: #dfe6e9;
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+
+.btn {
+  padding: 10px 25px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+  transition: opacity 0.2s;
+}
+
+.btn:hover { opacity: 0.8; }
+.start { background-color: #00b894; }
+.reset { background-color: #d63031; }
+
+.win-message {
+  font-size: 2rem;
+  color: #00b894;
+  margin-bottom: 20px;
+  animation: bounce 0.5s infinite alternate;
+}
+
+.grid.disabled {
+  opacity: 0.5;
+  pointer-events: none; /* On ne peut pas cliquer si le jeu n'est pas lancé */
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-5px); }
+}
